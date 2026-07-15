@@ -1,0 +1,33 @@
+Windows Registry Editor Version 5.00
+
+# === 针对 .bat 批处理文件 ===
+[HKEY_CLASSES_ROOT\batfile\shell\PinToTaskbar]
+@="固定到任务栏(&T)"
+"Icon"="shell32.dll,273"
+
+[HKEY_CLASSES_ROOT\batfile\shell\PinToTaskbar\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -File \"C:\\Tools\\PinToTaskbar\\PinToTaskbar.ps1\" \"%1\""
+
+# === 针对 .cmd 脚本文件 ===
+[HKEY_CLASSES_ROOT\cmdfile\shell\PinToTaskbar]
+@="固定到任务栏(&T)"
+"Icon"="shell32.dll,273"
+
+[HKEY_CLASSES_ROOT\cmdfile\shell\PinToTaskbar\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -File \"C:\\Tools\\PinToTaskbar\\PinToTaskbar.ps1\" \"%1\""
+
+# === 针对 .py 脚本文件 ===
+[HKEY_CLASSES_ROOT\Python.File\shell\PinToTaskbar]
+@="固定到任务栏(&T)"
+"Icon"="shell32.dll,273"
+
+[HKEY_CLASSES_ROOT\Python.File\shell\PinToTaskbar\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -File \"C:\\Tools\\PinToTaskbar\\PinToTaskbar.ps1\" \"%1\""
+
+# === 针对 .py 脚本文件的通用备用关联（防止关联了 VS Code 或其他编辑器而失效） ===
+[HKEY_CLASSES_ROOT\SystemFileAssociations\.py\shell\PinToTaskbar]
+@="固定到任务栏(&T)"
+"Icon"="shell32.dll,273"
+
+[HKEY_CLASSES_ROOT\SystemFileAssociations\.py\shell\PinToTaskbar\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -File \"C:\\Tools\\PinToTaskbar\\PinToTaskbar.ps1\" \"%1\""
